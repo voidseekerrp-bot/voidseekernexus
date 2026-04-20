@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://delicate-bush-e671.voidseekerrp.workers.dev; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob: https:;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@F_X_R // NEXUS THREAD // ASK ME ANYTHING</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap');
+:root {
+  --cyan:#00f5ff; --cyan-dim:#00b8c4; --cyan-dark:#003d42;
+  --bg:#020a0c; --bg2:#041015; --bg3:#071820;
+  --panel:#071a20; --panel2:#0a2030; --border:#0f3a45;
+  --red:#ff2244; --amber:#ffaa00; --green:#00ff88; --purple:#aa44ff;
+  --text:#b0e8f0; --text-dim:#5a8a95; --white:#e8f8ff;
+  --collective:#ffd700; --directorate:#00f5ff; --voidseeker:#aa44ff; --freelance:#aaaaaa;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{cursor:none;}
+body{background:var(--bg);color:var(--text);font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;position:relative;}
+#cursor{position:fixed;width:20px;height:20px;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cursor::before{content:'+';font-family:'Press Start 2P',monospace;font-size:16px;color:var(--cyan);text-shadow:0 0 8px var(--cyan);position:absolute;top:-8px;left:-4px;}
+#cursor-trail{position:fixed;width:6px;height:6px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:99998;opacity:0.5;transform:translate(-50%,-50%);transition:left 0.12s,top 0.12s;box-shadow:0 0 6px var(--cyan);}
+#stars-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+body::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,245,255,0.012) 2px,rgba(0,245,255,0.012) 4px);pointer-events:none;z-index:1;}
+.page-wrap{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 16px 80px;}
+.site-header{text-align:center;padding:32px 0 16px;border-bottom:1px solid var(--border);margin-bottom:24px;}
+.site-header::before{content:'// NEXUS // COLONY NETWORK // SY.2847 //';font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--text-dim);letter-spacing:4px;display:block;margin-bottom:12px;animation:flicker 6s infinite;}
+.site-logo{font-family:'VT323',monospace;font-size:clamp(40px,8vw,72px);color:var(--cyan);text-shadow:0 0 20px var(--cyan),0 0 40px rgba(0,245,255,0.3);letter-spacing:8px;line-height:1;animation:glitch-logo 8s infinite;}
+.site-subtitle{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--cyan-dim);letter-spacing:6px;margin-top:8px;text-transform:uppercase;}
+.nexus-banner{font-family:'VT323',monospace;font-size:13px;color:var(--text-dim);letter-spacing:2px;text-align:center;padding:4px 0 8px;}
+.header-tag{display:inline-block;background:var(--red);color:#fff;font-family:'Press Start 2P',monospace;font-size:8px;padding:4px 10px;margin-top:12px;animation:pulse-tag 2s infinite;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));}
+.news-ticker{background:var(--cyan-dark);border-top:1px solid var(--cyan);border-bottom:1px solid var(--cyan);padding:6px 0;overflow:hidden;margin-bottom:20px;}
+.ticker-inner{display:flex;white-space:nowrap;animation:ticker-scroll 45s linear infinite;font-size:11px;color:var(--cyan);letter-spacing:1px;}
+.ticker-sep{margin:0 24px;color:var(--cyan-dim);}
+.status-bar{background:var(--panel2);border:1px solid var(--border);padding:8px 16px;display:flex;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--text-dim);margin-bottom:20px;letter-spacing:1px;}
+.status-item{display:flex;align-items:center;gap:6px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green);animation:pulse-dot 2s infinite;}
+.status-dot.red{background:var(--red);box-shadow:0 0 4px var(--red);}
+.status-dot.amber{background:var(--amber);box-shadow:0 0 4px var(--amber);}
+.visitor-counter{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--border);padding:6px 14px;font-size:11px;color:var(--text-dim);margin-bottom:20px;}
+.counter-digits{font-family:'VT323',monospace;font-size:20px;color:var(--amber);letter-spacing:3px;}
+.fxr-card{background:var(--panel);border:1px solid var(--cyan-dim);border-left:3px solid var(--collective);padding:20px 24px;margin-bottom:24px;position:relative;overflow:hidden;}
+.fxr-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--collective),var(--cyan),transparent);animation:scan-line 3s linear infinite;}
+.fxr-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.fxr-avatar{width:64px;height:64px;border:2px solid var(--collective);image-rendering:pixelated;flex-shrink:0;}
+.fxr-info{flex:1;}
+.fxr-handle{font-family:'VT323',monospace;font-size:28px;color:var(--collective);text-shadow:0 0 12px var(--collective);}
+.fxr-tagline{font-size:11px;color:var(--text-dim);margin-top:2px;}
+.fxr-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.badge{font-family:'Press Start 2P',monospace;font-size:7px;padding:3px 7px;border:1px solid;text-transform:uppercase;}
+.badge-collective{color:var(--collective);border-color:var(--collective);background:rgba(255,215,0,0.1);}
+.badge-verified{color:var(--cyan);border-color:var(--cyan);background:rgba(0,245,255,0.1);}
+.badge-wanted{color:var(--red);border-color:var(--red);background:rgba(255,34,68,0.1);animation:blink 1s step-end infinite;}
+.fxr-body{margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;line-height:1.7;color:var(--text);}
+.fxr-body p+p{margin-top:8px;}
+.fxr-body strong{color:var(--cyan);}
+.redact{background:var(--text-dim);color:var(--text-dim);padding:0 3px;cursor:default;transition:all 0.2s;}
+.redact:hover{background:transparent;color:var(--amber);}
+.tabs-nav{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:24px;flex-wrap:wrap;}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;padding:10px 20px;font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--text-dim);cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s;}
+.tab-btn:hover{color:var(--cyan);}
+.tab-btn.active{color:var(--cyan);border-bottom-color:var(--cyan);text-shadow:0 0 8px var(--cyan);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.setup-panel{background:var(--panel);border:1px solid var(--border);padding:24px;margin-bottom:20px;position:relative;}
+.setup-panel::before{content:'// IDENTIFY YOURSELF //';font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan-dim);letter-spacing:3px;display:block;margin-bottom:20px;}
+.setup-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-start;}
+.setup-group{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px;}
+.setup-label{font-size:10px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;}
+.setup-input{background:var(--bg3);border:1px solid var(--border);color:var(--white);font-family:'Share Tech Mono',monospace;font-size:14px;padding:8px 12px;outline:none;transition:border-color 0.2s;width:100%;}
+.setup-input:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,245,255,0.2);}
+.icon-picker{display:flex;gap:14px;flex-wrap:wrap;}
+.icon-option{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;border:2px solid var(--border);background:var(--bg3);cursor:pointer;transition:all 0.2s;min-width:64px;}
+.icon-option:hover{border-color:var(--cyan);transform:translateY(-2px);}
+.icon-option.selected{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,245,255,0.3);background:rgba(0,245,255,0.05);}
+.icon-label{font-family:'Press Start 2P',monospace;font-size:6px;text-align:center;line-height:1.5;text-transform:uppercase;letter-spacing:0.5px;}
+.icon-label.label-collective{color:var(--collective);}
+.icon-label.label-directorate{color:var(--directorate);}
+.icon-label.label-voidseeker{color:var(--voidseeker);}
+.icon-label.label-freelance{color:var(--freelance);}
+.q-area{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--white);font-family:'Share Tech Mono',monospace;font-size:13px;padding:12px;resize:vertical;min-height:100px;outline:none;line-height:1.6;transition:border-color 0.2s;}
+.q-area:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(0,245,255,0.2);}
+.send-area{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.char-counter{font-size:10px;color:var(--text-dim);}
+.send-btn{background:var(--cyan-dark);border:1px solid var(--cyan);color:var(--cyan);font-family:'Press Start 2P',monospace;font-size:9px;padding:12px 28px;cursor:pointer;letter-spacing:2px;transition:all 0.2s;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.send-btn:hover{background:var(--cyan);color:var(--bg);box-shadow:0 0 20px rgba(0,245,255,0.5);}
+.send-btn:active{transform:scale(0.97);}
+.loading-bar-wrap{text-align:left;margin:12px 0 0;}
+.loading-label{font-size:10px;color:var(--text-dim);margin-bottom:4px;letter-spacing:2px;}
+.loading-bar{height:6px;background:var(--bg3);border:1px solid var(--border);overflow:hidden;}
+.loading-fill{height:100%;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan));width:0%;transition:width 0.4s ease;}
+.forum-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px;}
+.forum-title{font-family:'VT323',monospace;font-size:22px;color:var(--cyan);letter-spacing:3px;}
+.post-count{font-size:11px;color:var(--text-dim);}
+.admin-unlock-btn{background:none;border:1px solid var(--collective);color:var(--collective);font-family:'Press Start 2P',monospace;font-size:7px;padding:5px 10px;cursor:pointer;letter-spacing:1px;transition:all 0.2s;opacity:0.5;}
+.admin-unlock-btn:hover{opacity:1;box-shadow:0 0 8px rgba(255,215,0,0.3);}
+.admin-unlock-btn.active{opacity:1;background:rgba(255,215,0,0.08);}
+.admin-reply-box{margin-top:10px;border-left:2px solid var(--collective);padding:10px 14px;background:rgba(255,215,0,0.04);display:flex;flex-direction:column;gap:8px;}
+.admin-reply-ta{background:var(--bg3);border:1px solid var(--collective);color:var(--white);font-family:'Share Tech Mono',monospace;font-size:12px;padding:8px 10px;resize:vertical;min-height:60px;outline:none;line-height:1.6;width:100%;}
+.admin-reply-ta:focus{box-shadow:0 0 8px rgba(255,215,0,0.2);}
+.admin-reply-btn{background:rgba(255,215,0,0.12);border:1px solid var(--collective);color:var(--collective);font-family:'Press Start 2P',monospace;font-size:7px;padding:7px 14px;cursor:pointer;letter-spacing:1px;transition:all 0.2s;align-self:flex-start;}
+.admin-reply-btn:hover{background:var(--collective);color:var(--bg);}
+.post-card{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--border);margin-bottom:12px;padding:16px 18px;animation:fadeSlideIn 0.3s ease;position:relative;}
+.post-card.new-post{animation:newPostPop 0.4s ease;border-left-color:var(--cyan);}
+.post-card[data-faction="collective"]{border-left-color:var(--collective);}
+.post-card[data-faction="directorate"]{border-left-color:var(--directorate);}
+.post-card[data-faction="voidseeker"]{border-left-color:var(--voidseeker);}
+.post-card[data-faction="freelance"]{border-left-color:var(--freelance);}
+.post-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.post-avatar{width:36px;height:36px;border:1px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bg3);}
+.post-username{font-family:'VT323',monospace;font-size:18px;color:var(--white);}
+.post-faction-tag{font-family:'Press Start 2P',monospace;font-size:6px;padding:2px 6px;text-transform:uppercase;}
+.faction-collective{color:var(--collective);border:1px solid var(--collective);background:rgba(255,215,0,0.08);}
+.faction-directorate{color:var(--directorate);border:1px solid var(--directorate);background:rgba(0,245,255,0.08);}
+.faction-voidseeker{color:var(--voidseeker);border:1px solid var(--voidseeker);background:rgba(170,68,255,0.08);}
+.faction-freelance{color:var(--freelance);border:1px solid var(--freelance);background:rgba(170,170,170,0.08);}
+.post-time{font-size:10px;color:var(--text-dim);margin-left:auto;}
+.post-question{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:12px;padding:10px 14px;background:var(--bg3);border-left:2px solid var(--border);}
+.post-question::before{content:'Q: ';color:var(--cyan-dim);font-weight:bold;}
+.post-answer{font-size:13px;color:var(--green);line-height:1.7;padding:10px 14px;background:rgba(0,255,136,0.04);border-left:2px solid var(--green);}
+.post-answer::before{content:'@F_X_R: ';color:var(--collective);font-family:'VT323',monospace;font-size:16px;}
+.answer-pending{color:var(--amber);font-size:11px;letter-spacing:2px;animation:blink 1.5s step-end infinite;}
+.post-reactions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.reaction-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);font-size:11px;padding:3px 8px;cursor:pointer;transition:all 0.15s;font-family:'Share Tech Mono',monospace;}
+.reaction-btn:hover{border-color:var(--cyan);color:var(--white);}
+.reaction-btn.reacted{border-color:var(--cyan);color:var(--cyan);background:rgba(0,245,255,0.08);}
+.uc-bar{display:flex;align-items:center;gap:8px;background:repeating-linear-gradient(45deg,rgba(255,170,0,0.06),rgba(255,170,0,0.06) 10px,transparent 10px,transparent 20px);border:1px solid var(--amber);padding:8px 14px;margin-bottom:20px;font-size:11px;color:var(--amber);letter-spacing:2px;}
+.subreddit-header{background:var(--panel2);border:1px solid var(--border);padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.subreddit-icon{width:48px;height:48px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:14px;color:var(--bg);flex-shrink:0;}
+.subreddit-name{font-family:'VT323',monospace;font-size:24px;color:var(--amber);}
+.subreddit-desc{font-size:11px;color:var(--text-dim);margin-top:2px;}
+.subreddit-stats{margin-left:auto;text-align:right;font-size:10px;color:var(--text-dim);}
+.subreddit-stats strong{color:var(--green);}
+.reddit-post{background:var(--panel);border:1px solid var(--border);margin-bottom:10px;padding:14px 18px;cursor:pointer;transition:border-color 0.2s;}
+.reddit-post:hover{border-color:var(--cyan-dim);}
+.reddit-post-title{font-family:'Orbitron',monospace;font-size:13px;color:var(--white);margin-bottom:8px;line-height:1.4;}
+.reddit-post-meta{font-size:10px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.reddit-post-meta .upvotes{color:var(--amber);font-weight:bold;}
+.flair{padding:1px 6px;border-radius:2px;font-size:9px;text-transform:uppercase;}
+.flair-alien{background:rgba(0,255,136,0.2);color:var(--green);border:1px solid var(--green);}
+.flair-meta{background:rgba(0,245,255,0.2);color:var(--cyan);border:1px solid var(--cyan);}
+.flair-hot{background:rgba(255,34,68,0.2);color:var(--red);border:1px solid var(--red);}
+.flair-theory{background:rgba(170,68,255,0.2);color:var(--purple);border:1px solid var(--purple);}
+.comment-thread{display:none;background:var(--bg3);border-top:1px solid var(--border);padding:16px 18px;}
+.comment-thread.open{display:block;}
+.comment{display:flex;gap:10px;margin-bottom:16px;font-size:12px;}
+.comment-dot{width:8px;height:8px;border-radius:50%;background:var(--border);margin-top:5px;flex-shrink:0;}
+.comment-body{flex:1;}
+.comment-user{font-family:'VT323',monospace;font-size:15px;margin-bottom:4px;}
+.comment-text{color:var(--text);line-height:1.6;}
+.comment-actions{margin-top:6px;display:flex;gap:12px;font-size:10px;color:var(--text-dim);}
+.comment-actions span{cursor:pointer;transition:color 0.2s;}
+.comment-actions span:hover{color:var(--cyan);}
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:20px;}
+.extra-widget{background:var(--panel);border:1px solid var(--border);padding:14px;cursor:pointer;transition:all 0.2s;}
+.extra-widget:hover{border-color:var(--cyan-dim);}
+.extra-widget-title{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--cyan-dim);margin-bottom:8px;letter-spacing:1px;}
+.extra-widget-content{font-size:12px;color:var(--text-dim);}
+#popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9998;}
+#virus-popup{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--bg2);border:2px solid var(--red);padding:24px 32px;text-align:center;min-width:300px;box-shadow:0 0 40px rgba(255,34,68,0.4);animation:shakePopup 0.3s ease;}
+#virus-popup::before{content:'⚠ SYSTEM ALERT ⚠';font-family:'Press Start 2P',monospace;font-size:10px;color:var(--red);display:block;margin-bottom:14px;letter-spacing:2px;animation:blink 0.8s step-end infinite;}
+.virus-text{font-size:13px;color:var(--white);line-height:1.8;margin-bottom:16px;}
+.virus-progress{width:100%;height:12px;background:var(--bg3);border:1px solid var(--red);margin-bottom:16px;overflow:hidden;}
+.virus-bar{height:100%;background:var(--red);animation:virusLoad 3s linear forwards;box-shadow:0 0 8px var(--red);}
+.virus-dismiss{background:none;border:1px solid var(--text-dim);color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:11px;padding:6px 14px;cursor:pointer;margin:0 4px;transition:all 0.2s;}
+.virus-dismiss:hover{border-color:var(--white);color:var(--white);}
+.virus-dismiss.primary{border-color:var(--red);color:var(--red);}
+.virus-dismiss.primary:hover{background:var(--red);color:var(--bg);}
+#music-player{position:fixed;bottom:16px;right:16px;background:var(--panel);border:1px solid var(--cyan);padding:10px 14px;z-index:100;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-dim);box-shadow:0 0 20px rgba(0,245,255,0.15);max-width:240px;}
+.music-eq{display:flex;gap:2px;align-items:flex-end;height:16px;}
+.eq-bar{width:3px;background:var(--cyan);border-radius:1px;}
+.eq-bar:nth-child(1){animation:eq1 0.7s ease-in-out infinite;}
+.eq-bar:nth-child(2){animation:eq2 0.5s ease-in-out infinite;}
+.eq-bar:nth-child(3){animation:eq3 0.9s ease-in-out infinite;}
+.eq-bar:nth-child(4){animation:eq2 0.6s ease-in-out infinite;}
+.music-info{flex:1;min-width:0;}
+.music-title{color:var(--white);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.music-sub{font-size:9px;color:var(--text-dim);}
+.music-toggle{background:none;border:1px solid var(--cyan-dim);color:var(--cyan);cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all 0.2s;font-family:'Share Tech Mono',monospace;}
+.music-toggle:hover{background:var(--cyan);color:var(--bg);}
+.pixel-divider{text-align:center;font-family:'VT323',monospace;font-size:20px;color:var(--border);letter-spacing:4px;margin:16px 0;}
+.site-footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;font-size:10px;color:var(--text-dim);letter-spacing:2px;margin-top:40px;}
+.site-footer a{color:var(--cyan-dim);text-decoration:none;}
+.site-footer a:hover{color:var(--cyan);}
+@keyframes glitch-logo{0%,90%,100%{text-shadow:0 0 20px var(--cyan),0 0 40px rgba(0,245,255,0.3);}91%{text-shadow:-3px 0 #ff2244,3px 0 #00ff88,0 0 20px var(--cyan);transform:translateX(-2px);}92%{text-shadow:3px 0 #ff2244,-3px 0 #00ff88,0 0 20px var(--cyan);transform:translateX(2px);}93%{text-shadow:0 0 20px var(--cyan);transform:translateX(0);}}
+@keyframes flicker{0%,95%,100%{opacity:1;}96%{opacity:0.6;}97%{opacity:1;}98%{opacity:0.3;}99%{opacity:1;}}
+@keyframes scan-line{0%{left:-100%;}100%{left:100%;}}
+@keyframes blink{50%{opacity:0;}}
+@keyframes pulse-tag{0%,100%{box-shadow:0 0 0 rgba(255,34,68,0.4);}50%{box-shadow:0 0 12px rgba(255,34,68,0.6);}}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes newPostPop{0%{opacity:0;transform:translateX(-10px);}100%{opacity:1;transform:translateX(0);}}
+@keyframes ticker-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes virusLoad{from{width:0;}to{width:100%;}}
+@keyframes shakePopup{0%,100%{transform:translate(-50%,-50%);}20%{transform:translate(calc(-50% - 6px),-50%);}40%{transform:translate(calc(-50% + 6px),-50%);}60%{transform:translate(calc(-50% - 3px),-50%);}80%{transform:translate(calc(-50% + 3px),-50%);}}
+@keyframes eq1{0%,100%{height:4px;}50%{height:14px;}}
+@keyframes eq2{0%,100%{height:10px;}50%{height:6px;}}
+@keyframes eq3{0%,100%{height:8px;}50%{height:16px;}}
+@media(max-width:600px){.fxr-top{flex-direction:column;}.setup-row{flex-direction:column;}.extras-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="stars-canvas"></canvas>
+<div id="popup-overlay"></div>
+<div id="virus-popup">
+  <div class="virus-text"><strong style="color:var(--red)">MALICIOUS FILE DETECTED</strong><br><br><span style="font-size:11px;color:var(--text-dim)">Source: NEXUS_FREEWARE_v2.exe</span><br><br>Downloading <strong>spyware_colony.dat</strong> to your system.<br>Estimated time: <span id="virus-time" style="color:var(--amber)">3s</span></div>
+  <div class="virus-progress"><div class="virus-bar" id="virus-bar-fill"></div></div>
+  <div style="font-size:10px;color:var(--text-dim);margin-bottom:14px;animation:blink 0.5s infinite">[ENCRYPTING YOUR FILES... 0%]</div>
+  <button class="virus-dismiss primary" onclick="dismissVirus()">DISCONNECT</button>
+  <button class="virus-dismiss" onclick="dismissVirus()">quarantine</button>
+  <button class="virus-dismiss" onclick="dismissVirus()">ignore</button>
+</div>
+
+<!-- BGM: replace with your Filegarden direct link -->
+<audio id="bg-audio" loop preload="none">
+  <source src="YOUR_FILEGARDEN_URL_HERE" type="audio/mpeg">
+</audio>
+
+<div id="music-player">
+  <div class="music-eq"><div class="eq-bar" style="height:8px"></div><div class="eq-bar" style="height:12px"></div><div class="eq-bar" style="height:6px"></div><div class="eq-bar" style="height:14px"></div></div>
+  <div class="music-info"><div class="music-title" id="music-title-display">BGM // paused</div><div class="music-sub">WAVFORM // colony radio</div></div>
+  <button class="music-toggle" id="music-toggle-btn" onclick="toggleMusic()">▶</button>
+</div>
+
+<div class="page-wrap">
+  <header class="site-header">
+    <div class="site-logo">NEXUS</div>
+    <div class="site-subtitle">Colony Network // Signal Year 2847</div>
+    <div class="nexus-banner">powered by MU//TH//UR v7.3 — outer colonies public access terminal</div>
+    <div class="header-tag">⚠ THREAD FLAGGED BY SYSTEM CONTROL</div>
+  </header>
+  <div class="news-ticker"><div class="ticker-inner" id="ticker-inner"></div></div>
+  <div class="status-bar">
+    <div class="status-item"><div class="status-dot"></div> SERVER: LETHEIA-NODE-7 ONLINE</div>
+    <div class="status-item"><div class="status-dot amber"></div> GREY ORIGIN: ████████ MONITORING</div>
+    <div class="status-item"><div class="status-dot red"></div> DIRECTORATE ALERT: ACTIVE</div>
+    <div class="status-item"><div class="status-dot"></div> LIVE VIEWERS: <span id="live-count" style="color:var(--cyan)">—</span></div>
+  </div>
+  <div class="visitor-counter"><span>TOTAL VISITORS:</span><span class="counter-digits" id="visitor-counter">000000</span><span>since first post</span></div>
+
+  <div class="fxr-card">
+    <div class="fxr-top">
+      <canvas class="fxr-avatar" id="fxr-main-avatar" width="64" height="64"></canvas>
+      <div class="fxr-info">
+        <div class="fxr-handle">@F_X_R</div>
+        <div class="fxr-tagline">// freelance operative // data thief // the collective's worst enemy's best resource //</div>
+        <div class="fxr-badges">
+          <span class="badge badge-collective">◉ COLLECTIVE-ADJ</span>
+          <span class="badge badge-verified">✓ VERIFIED LEAK</span>
+          <span class="badge badge-wanted">⚠ WANTED: DIRECTORATE</span>
+        </div>
+      </div>
+    </div>
+    <div class="fxr-body">
+      <p>alright. you want to know what i know. fine. <strong>ask me.</strong></p>
+      <p>i spent <strong>eleven days</strong> inside a Directorate archive server that <span class="redact">officially doesn't exist</span>. i pulled three hundred and fourteen files before they noticed. i got out. some of what i found is already circulating. most of it isn't.</p>
+      <p>what i know: the signal that came out of <strong>Arcadia-9</strong> before it went dark wasn't an anomaly event. it was a <span class="redact">deliberate broadcast</span>. and someone on the Directorate side <em>responded.</em> the Voidseekers didn't cause Arcadia. they just got there first.</p>
+      <p>i'm not doing this for free. i'm doing this because <span class="redact">someone has to</span> and because <strong>MV</strong> would kill me if i didn't stay accountable after the Letheia server job.</p>
+      <p>also — people keep asking about <strong>Doctor D.D.</strong> from my last thread. yeah. i know him. kind of. we're working on getting him on as a special guest Q&amp;A. <em>if</em> he agrees. he's paranoid, which is understandable. watch this space.</p>
+      <p style="font-size:11px;color:var(--text-dim);margin-top:12px">// this thread is public. system control is watching. be careful what you say. — <span style="color:var(--collective)">F_X_R</span></p>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('qa',this)">// Q&A THREAD</button>
+    <button class="tab-btn" onclick="switchTab('forum',this)">// r/THEYREREAL</button>
+    <button class="tab-btn" onclick="switchTab('extras',this)">// EXTRAS</button>
+  </nav>
+
+  <div class="tab-panel active" id="tab-qa">
+    <div class="setup-panel">
+      <div class="setup-row">
+        <div class="setup-group">
+          <span class="setup-label">// your handle</span>
+          <input class="setup-input" id="input-username" type="text" maxlength="24" placeholder="anonymous_colonist" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="setup-group">
+          <span class="setup-label">// faction affiliation</span>
+          <div class="icon-picker" id="icon-picker">
+            <div class="icon-option" data-faction="collective" onclick="selectFaction(this)">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" stroke="#ffd700" stroke-width="2" fill="none"/><circle cx="22" cy="22" r="12" stroke="#ffd700" stroke-width="1.5" fill="none"/><circle cx="22" cy="22" r="5" fill="#ffd700"/><circle cx="22" cy="22" r="2" fill="#fff8cc"/></svg>
+              <span class="icon-label label-collective">THE<br>COLLECTIVE</span>
+            </div>
+            <div class="icon-option" data-faction="directorate" onclick="selectFaction(this)">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><polygon points="22,3 39,12.5 39,31.5 22,41 5,31.5 5,12.5" stroke="#00f5ff" stroke-width="2" fill="none"/><polygon points="22,10 33,16.5 33,27.5 22,34 11,27.5 11,16.5" stroke="#00f5ff" stroke-width="1" fill="none" opacity="0.5"/></svg>
+              <span class="icon-label label-directorate">THE<br>DIRECTORATE</span>
+            </div>
+            <div class="icon-option" data-faction="voidseeker" onclick="selectFaction(this)">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><polygon points="22,2 26,18 42,22 26,26 22,42 18,26 2,22 18,18" fill="#aa44ff" opacity="0.85"/><polygon points="22,9 24.5,19.5 35,22 24.5,24.5 22,35 19.5,24.5 9,22 19.5,19.5" fill="#cc88ff" opacity="0.5"/><circle cx="22" cy="22" r="2.5" fill="#e8ccff"/></svg>
+              <span class="icon-label label-voidseeker">VOID<br>SEEKERS</span>
+            </div>
+            <div class="icon-option selected" data-faction="freelance" onclick="selectFaction(this)">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none"><polygon points="22,4 40,22 22,40 4,22" stroke="#aaaaaa" stroke-width="2" fill="none"/><polygon points="22,12 32,22 22,32 12,22" stroke="#aaaaaa" stroke-width="1" fill="none" opacity="0.45"/><circle cx="22" cy="22" r="2" fill="#cccccc"/></svg>
+              <span class="icon-label label-freelance">FREE<br>LANCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="setup-group" style="margin-bottom:0">
+        <span class="setup-label">// your question for @F_X_R</span>
+        <textarea class="q-area" id="input-question" placeholder="ask anything. no character limit. he said he'd answer everything... within reason." oninput="updateCharCount()"></textarea>
+        <div class="send-area">
+          <span class="char-counter" id="char-counter">0 chars</span>
+          <button class="send-btn" onclick="submitQuestion()">▶ TRANSMIT QUESTION</button>
+        </div>
+        <div class="loading-bar-wrap" id="loading-wrap" style="display:none">
+          <div class="loading-label">// ENCRYPTING + SENDING //</div>
+          <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="forum-header">
+      <div class="forum-title">// ACTIVE THREAD //</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="post-count" id="post-count-display">— transmissions logged</div>
+        <button class="admin-unlock-btn" onclick="tryUnlockAdmin()" id="admin-unlock-btn">// F_X_R ACCESS</button>
+      </div>
+    </div>
+    <div id="posts-container"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-forum">
+    <div class="uc-bar">⚠ COMMUNITY GUIDELINES VIOLATION: 14 POSTS REMOVED THIS CYCLE &nbsp;|&nbsp; MODERATOR: DIRECTORATE_BOT has issued 3 temp bans</div>
+    <div class="subreddit-header">
+      <div class="subreddit-icon">👽</div>
+      <div><div class="subreddit-name">r/TheyreReal</div><div class="subreddit-desc">The ONLY honest discussion board for terrans who KNOW. Extraterrestrials, anomaly sightings, faction conspiracies. No disinfo agents.</div></div>
+      <div class="subreddit-stats"><strong>847,221</strong> members<br><strong style="color:var(--red)">12,449</strong> online now</div>
+    </div>
+    <div id="reddit-posts-container"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-extras">
+    <div class="extras-grid" id="extras-grid"></div>
+    <div class="pixel-divider">·····✦·····</div>
+    <div style="text-align:center;font-size:11px;color:var(--text-dim);padding:12px;line-height:2">
+      NEXUS © SY.2847 // COLONY NETWORK AUTHORITY // ALL DATA RETAINED<br>
+      <span style="color:var(--red)">THIS PAGE HAS BEEN FLAGGED BY SYSTEM CONTROL.</span><br>
+      REPORT ILLEGAL CONTENT: <span style="color:var(--cyan)">comms@systemcontrol.dir</span>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  NEXUS COLONY NETWORK // SY.2847 // MU//TH//UR v7.3<br>
+  <span style="color:var(--red)">@F_X_R IS WANTED BY DIRECTORATE AUTHORITIES.</span> THIS THREAD IS MONITORED.<br><br>
+  <a href="https://voidseeker.neocities.org" target="_blank">[ VOIDSEEKER RP ]</a> &nbsp;|&nbsp;
+  <a href="https://lorearchive.neocities.org" target="_blank">[ LORE ARCHIVE ]</a> &nbsp;|&nbsp;
+  <a href="https://voidseeker.neocities.org/recovered" target="_blank">[ RECOVERED DATA ]</a>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const cursorTrail = document.getElementById('cursor-trail');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX+'px'; cursor.style.top = e.clientY+'px';
+  setTimeout(()=>{ cursorTrail.style.left=e.clientX+'px'; cursorTrail.style.top=e.clientY+'px'; },80);
+});
+
+// ── STARS ───────────────────────────────────────
+(function(){
+  const canvas=document.getElementById('stars-canvas'), ctx=canvas.getContext('2d');
+  let W,H,stars=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  function init(){
+    stars=[];
+    for(let i=0;i<300;i++) stars.push({x:Math.random()*W,y:Math.random()*H,size:Math.random()<0.7?1:2,b:Math.random(),ts:0.005+Math.random()*0.02,to:Math.random()*Math.PI*2,col:Math.random()<0.12?'#ffd700':Math.random()<0.15?'#aa44ff':Math.random()<0.1?'#ffaa00':'#00f5ff',drift:(Math.random()-0.5)*0.06,vy:-0.04-Math.random()*0.05});
+    for(let i=0;i<50;i++) stars.push({x:Math.random()*W,y:Math.random()*H,size:1,b:0.9,ts:0.04+Math.random()*0.05,to:Math.random()*Math.PI*2,col:'#00f5ff',drift:(Math.random()-0.5)*0.3,vy:-0.15-Math.random()*0.2,moving:true});
+  }
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);t+=0.01;
+    for(let s of stars){const blink=0.4+0.6*Math.abs(Math.sin(t*s.ts*60+s.to));ctx.globalAlpha=s.b*blink;ctx.fillStyle=s.col;ctx.fillRect(Math.round(s.x),Math.round(s.y),s.size,s.size);if(s.moving){s.x+=s.drift;s.y+=s.vy;if(s.y<-4){s.y=H+4;s.x=Math.random()*W;}if(s.x<-4)s.x=W+4;if(s.x>W+4)s.x=-4;}}
+    ctx.globalAlpha=1;requestAnimationFrame(draw);
+  }
+  resize();init();draw();window.addEventListener('resize',()=>{resize();init();});
+})();
+
+// ── FXR PIXEL AVATAR ────────────────────────────
+(function(){
+  const c=document.getElementById('fxr-main-avatar');if(!c)return;
+  const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+  const s=6.4;
+  function px(cells,col){ctx.fillStyle=col;cells.forEach(([x,y])=>ctx.fillRect(x*s,y*s,s,s));}
+  px([[3,0],[4,0],[5,0],[6,0],[2,1],[3,1],[4,1],[5,1],[6,1],[7,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[1,3],[2,3],[7,3],[8,3],[0,4],[1,4],[8,4],[9,4],[0,5],[1,5],[8,5],[9,5],[1,6],[2,6],[3,6],[6,6],[7,6],[8,6],[2,7],[3,7],[6,7],[7,7],[3,8],[4,8],[5,8],[6,8],[4,9],[5,9]],'#ffd700');
+  px([[3,3],[4,3],[5,3],[6,3],[3,4],[6,4],[3,5],[6,5]],'#00f5ff');
+  px([[4,4],[5,4],[4,5],[5,5]],'#003d42');
+  px([[3,7],[4,7],[5,7],[6,7]],'#003d42');
+})();
+
+// ── FACTION SVG for post avatars ─────────────────
+function factionSVG(faction,size){
+  size=size||36;
+  if(faction==='collective') return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15.5" stroke="#ffd700" stroke-width="1.8" fill="none"/><circle cx="18" cy="18" r="9" stroke="#ffd700" stroke-width="1.2" fill="none"/><circle cx="18" cy="18" r="4" fill="#ffd700"/><circle cx="18" cy="18" r="1.5" fill="#fff8cc"/></svg>`;
+  if(faction==='directorate') return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="#00f5ff" stroke-width="1.8" fill="none"/><polygon points="18,9 27,14 27,22 18,27 9,22 9,14" stroke="#00f5ff" stroke-width="1" fill="none" opacity="0.45"/></svg>`;
+  if(faction==='voidseeker') return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><polygon points="18,1 21,15 35,18 21,21 18,35 15,21 1,18 15,15" fill="#aa44ff" opacity="0.9"/><polygon points="18,7 20,16 29,18 20,20 18,29 16,20 7,18 16,16" fill="#cc88ff" opacity="0.4"/><circle cx="18" cy="18" r="2" fill="#e8ccff"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><polygon points="18,3 33,18 18,33 3,18" stroke="#aaaaaa" stroke-width="1.8" fill="none"/><polygon points="18,10 26,18 18,26 10,18" stroke="#aaaaaa" stroke-width="1" fill="none" opacity="0.4"/><circle cx="18" cy="18" r="2" fill="#cccccc"/></svg>`;
+}
+
+// ── TICKER ───────────────────────────────────────
+const tickerItems=["// ARCADIA-9 BLACKOUT: DAY 41 — NO OFFICIAL STATEMENT","// DIRECTORATE PARLIAMENT: SESSION IN RECESS","// GREY ORIGIN ACTIVITY: SECTOR 7 ELEVATED","// USER @F_X_R WANTED FOR QUESTIONING: 50,000 CREDIT REWARD","// LETHEIA INSTITUTE: THREE RESEARCHERS STILL UNACCOUNTED FOR","// COLLECTIVE MARKETS: BARTER UP 12% THIS CYCLE","// VOIDSEEKER FACTION: NO COMMENT ON ARCADIA ALLEGATIONS","// GRID 77-ECHO: CLEARANCE LEVEL RAISED TO RESTRICTED","// WAYPOINT DELTA: CONTRABAND SEIZURE // 14 ARRESTS","// SPECIAL GUEST RUMORED: DOCTOR D.D. // UNCONFIRMED"];
+const ticker=document.getElementById('ticker-inner');
+const tickText=[...tickerItems,...tickerItems].map(t=>`<span>${t}</span><span class="ticker-sep">✦</span>`).join('');
+ticker.innerHTML=tickText+tickText;
+
+// ── COUNTERS ─────────────────────────────────────
+let visitorCount=482917+Math.floor(Math.random()*400);
+const counterEl=document.getElementById('visitor-counter');
+counterEl.textContent=String(visitorCount).padStart(6,'0');
+setInterval(()=>{if(Math.random()<0.3){visitorCount++;counterEl.textContent=String(visitorCount).padStart(6,'0');}},3000);
+const liveEl=document.getElementById('live-count');
+let liveCount=200+Math.floor(Math.random()*150);
+liveEl.textContent=liveCount;
+setInterval(()=>{liveCount+=Math.floor((Math.random()-0.45)*5);if(liveCount<80)liveCount=80;liveEl.textContent=liveCount;},4000);
+
+// ── FACTION STATE ────────────────────────────────
+let selectedFaction='freelance';
+function selectFaction(el){
+  document.querySelectorAll('.icon-option').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');selectedFaction=el.dataset.faction;playBlip();
+}
+const FACTIONS={collective:{label:'COLLECTIVE',cls:'faction-collective'},directorate:{label:'DIRECTORATE',cls:'faction-directorate'},voidseeker:{label:'VOIDSEEKER',cls:'faction-voidseeker'},freelance:{label:'FREELANCE',cls:'faction-freelance'}};
+
+// ── SEED POSTS ───────────────────────────────────
+const SEED_POSTS=[
+  {id:'seed_1',username:"anomaly_chaser_99",faction:"freelance",question:"okay so i've been following the arcadia-9 situation since day one and nobody in the official channels will confirm anything. you said the signal was deliberate. do you have actual proof or is this speculation?",answer:"i have a partial transmission log from the letheia relay server. timestamped 14 hours before arcadia officially 'went dark.' the signal wasn't random noise. it had structure. it had REPETITION. the Directorate's response is logged three hours after. i'm not speculating. i'm reading their own files back to you.",time:"3h ago",reactions:{"📡 27":false,"💀 14":false,"🔥 41":false}},
+  {id:'seed_2',username:"MutantRightsNow",faction:"collective",question:"why did you go collective adjacent first instead of going public immediately? feels like you're still playing faction politics",answer:"because going fully public immediately gets me killed. going to one person who can verify the data first means someone else knows it exists. if i disappear, MV has a copy. that's not politics. that's survival. also the collective didn't PAY me to do this if that's what you're implying. i hate everyone equally.",time:"5h ago",reactions:{"💯 58":false,"⚡ 22":false,"👀 19":false}},
+  {id:'seed_3',username:"GovtIsWatching",faction:"directorate",question:"this is DIRECTORATE_INTERNAL_BOT. you are instructed to cease all publication of classified materials and report to system control station letheia-3 immediately. failure to comply will result in —",answer:"lmaooo hi. no. also you're not fooling anyone with that account name. tell your supervisor i said hi.",time:"6h ago",reactions:{"💀 203":false,"😭 87":false,"🔥 144":false}},
+  {id:'seed_4',username:"voidpilled_truth",faction:"voidseeker",question:"the anomaly responding isn't a threat. it's communication. why are you treating this like something to fear? what if arcadia wasn't destroyed. what if it was *chosen*?",answer:"i've read the arcadia files. i've seen the medical logs from the twelve people they pulled out before it went completely dark. 'chosen' is a word people use when they need the horror to mean something. i'm not here to take that from you. but i am going to tell you to be careful with that framing.",time:"8h ago",reactions:{"🤔 31":false,"✦ 47":false,"💔 18":false}},
+  {id:'seed_5',username:"just_a_colonist",faction:"freelance",question:"are you scared?",answer:"yes.\n\nnext question.",time:"10h ago",reactions:{"💙 312":false,"🫂 88":false}},
+  {id:'seed_6',username:"double_d_watcher",faction:"freelance",question:"who is doctor D.D. and why did you mention him specifically",answer:"someone who knows more than he lets on and has been staying very quiet since arcadia. we've spoken. briefly. he's cautious, which is reasonable. whether he'll actually agree to come on here and answer questions is... to be determined. i wouldn't hold your breath but i also wouldn't stop watching this thread.",time:"12h ago",reactions:{"🔍 89":false,"👁 144":false,"⚡ 55":false}}
+];
+
+let allPosts=[...SEED_POSTS];
+
+// ── RENDER POSTS ─────────────────────────────────
+function renderPosts(){
+  const container=document.getElementById('posts-container');
+  container.innerHTML='';
+  allPosts.forEach((post,idx)=>container.appendChild(createPostEl(post,idx)));
+  document.getElementById('post-count-display').textContent=`${allPosts.length} transmissions logged`;
+}
+
+function createPostEl(post,idx){
+  const faction=post.faction in FACTIONS?post.faction:'freelance';
+  const fData=FACTIONS[faction];
+  const card=document.createElement('div');
+  card.className='post-card';card.dataset.faction=faction;
+  const av=document.createElement('div');av.className='post-avatar';av.innerHTML=factionSVG(faction,36);
+  const reactHTML=Object.entries(post.reactions).map(([emoji,reacted])=>`<button class="reaction-btn ${reacted?'reacted':''}" onclick="toggleReaction(${idx},'${emoji}',this)">${emoji}</button>`).join('');
+  const postId=post.id||('idx_'+idx);
+  const answerBlock=post.answer
+    ?`<div class="post-answer">${esc(post.answer)}</div>`
+    :adminUnlocked
+      ?`<div class="admin-reply-box"><textarea class="admin-reply-ta" id="reply-ta-${postId}" placeholder="type @F_X_R reply here..."></textarea><button class="admin-reply-btn" onclick="submitReply('${postId}')">▶ POST AS @F_X_R</button></div>`
+      :`<div class="answer-pending">// AWAITING RESPONSE //</div>`;
+  card.innerHTML=`<div class="post-meta"><div id="av-wrap-${idx}"></div><span class="post-username">${esc(post.username)}</span><span class="post-faction-tag ${fData.cls}">${fData.label}</span><span class="post-time">${post.time}</span></div><div class="post-question">${esc(post.question)}</div>${answerBlock}<div class="post-reactions">${reactHTML}</div>`;
+  setTimeout(()=>{const w=document.getElementById('av-wrap-'+idx);if(w)w.appendChild(av);},0);
+  return card;
+}
+
+function toggleReaction(idx,emoji,btn){
+  const cur=allPosts[idx].reactions[emoji];
+  const parts=emoji.split(' ');const emojiChar=parts[0];let count=parseInt(parts[1]);
+  if(cur){count--;allPosts[idx].reactions[emoji]=false;btn.classList.remove('reacted');}
+  else{count++;allPosts[idx].reactions[emoji]=true;btn.classList.add('reacted');}
+  const newKey=`${emojiChar} ${count}`;const val=allPosts[idx].reactions[emoji];
+  delete allPosts[idx].reactions[emoji];allPosts[idx].reactions[newKey]=val;
+  btn.textContent=newKey;if(val)btn.classList.add('reacted');else btn.classList.remove('reacted');
+}
+
+function esc(str){return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+
+// ── SUPABASE ─────────────────────────────────────
+// SETUP:
+// 1. supabase.com → new project (free)
+// 2. SQL Editor → run:
+//    create table posts (
+//      id text primary key, username text, faction text,
+//      question text, answer text, time text,
+//      created_at timestamptz default now()
+//    );
+//    alter table posts enable row level security;
+//    create policy "public read"   on posts for select using (true);
+//    create policy "public insert" on posts for insert with check (true);
+//    create policy "public update" on posts for update using (true);
+// 3. Settings → API → copy Project URL + anon key → paste below
+const SB_URL  = 'https://delicate-bush-e671.voidseekerrp.workers.dev';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwYWR4YWF4ZWVicHRmeGNvbml0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY2OTI3NDgsImV4cCI6MjA5MjI2ODc0OH0.CBN9MFRW_GZQGOHCSr44_b1dEnUf_8h-CyomvJjeQmU';
+
+function sbH(){return{'Content-Type':'application/json','apikey':SB_ANON,'Authorization':'Bearer '+SB_ANON};}
+
+function timeAgo(iso){
+  if(!iso)return'just now';
+  const diff=Date.now()-new Date(iso).getTime();
+  const m=Math.floor(diff/60000);
+  if(m<1)return'just now';if(m<60)return m+'m ago';
+  const h=Math.floor(m/60);if(h<24)return h+'h ago';
+  return Math.floor(h/24)+'d ago';
+}
+
+async function loadStoredPosts(){
+  renderPosts(); // show seeds immediately while loading
+  if(SB_URL.startsWith('YOUR_'))return;
+  try{
+    const res=await fetch(SB_URL+'/rest/v1/posts?order=created_at.desc&limit=200',{headers:sbH()});
+    if(!res.ok)throw new Error(res.status);
+    const rows=await res.json();
+    const dbIds=new Set(rows.map(r=>r.id));
+    const freshSeeds=SEED_POSTS.filter(p=>!dbIds.has(p.id));
+    allPosts=[
+      ...rows.map(r=>({id:r.id,username:r.username,faction:r.faction,question:r.question,answer:r.answer||null,time:timeAgo(r.created_at),reactions:{'📡 0':false,'🔥 0':false,'💀 0':false}})),
+      ...freshSeeds
+    ];
+    renderPosts();
+  }catch(e){console.warn('Supabase load failed:',e);}
+}
+
+async function saveNewPost(post){
+  if(SB_URL.startsWith('YOUR_'))return;
+  try{
+    await fetch(SB_URL+'/rest/v1/posts',{method:'POST',headers:{...sbH(),'Prefer':'return=minimal'},body:JSON.stringify({id:post.id,username:post.username,faction:post.faction,question:post.question,answer:post.answer,time:post.time})});
+  }catch(e){console.warn('Supabase insert failed:',e);}
+}
+
+async function saveReply(postId,answer){
+  if(SB_URL.startsWith('YOUR_'))return;
+  try{
+    await fetch(SB_URL+'/rest/v1/posts?id=eq.'+encodeURIComponent(postId),{method:'PATCH',headers:{...sbH(),'Prefer':'return=minimal'},body:JSON.stringify({answer})});
+  }catch(e){console.warn('Supabase patch failed:',e);}
+}
+
+// ── SUBMIT QUESTION ──────────────────────────────
+function updateCharCount(){document.getElementById('char-counter').textContent=document.getElementById('input-question').value.length+' chars';}
+
+function submitQuestion(){
+  const username=document.getElementById('input-username').value.trim()||'anonymous_colonist';
+  const question=document.getElementById('input-question').value.trim();
+  if(!question){const ta=document.getElementById('input-question');ta.style.borderColor='var(--red)';setTimeout(()=>ta.style.borderColor='',1000);ta.focus();return;}
+  const loadWrap=document.getElementById('loading-wrap');
+  const loadFill=document.getElementById('loading-fill');
+  const sendBtn=document.querySelector('.send-btn');
+  loadWrap.style.display='block';sendBtn.disabled=true;sendBtn.textContent='// TRANSMITTING...';loadFill.style.width='0%';
+  setTimeout(()=>loadFill.style.width='40%',100);
+  setTimeout(()=>loadFill.style.width='75%',500);
+  setTimeout(()=>loadFill.style.width='100%',900);
+  setTimeout(async()=>{
+    const newPost={id:'post_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),username:'@'+username.replace(/^@/,''),faction:selectedFaction,question,answer:null,time:'just now',reactions:{'📡 0':false,'🔥 0':false,'💀 0':false}};
+    allPosts.unshift(newPost);renderPosts();
+    document.getElementById('posts-container').firstElementChild.classList.add('new-post');
+    saveNewPost(newPost);
+    document.getElementById('input-question').value='';document.getElementById('char-counter').textContent='0 chars';
+    loadWrap.style.display='none';sendBtn.disabled=false;sendBtn.textContent='▶ TRANSMIT QUESTION';playBlip();
+  },1100);
+}
+
+// ── ADMIN REPLY ──────────────────────────────────
+const ADMIN_KEY='fxr_2847';
+let adminUnlocked=false;
+
+function tryUnlockAdmin(){
+  if(adminUnlocked){adminUnlocked=false;const b=document.getElementById('admin-unlock-btn');b.classList.remove('active');b.textContent='// F_X_R ACCESS';renderPosts();return;}
+  const pw=prompt('// ENTER ACCESS CODE //','');
+  if(pw===ADMIN_KEY){adminUnlocked=true;const b=document.getElementById('admin-unlock-btn');b.classList.add('active');b.textContent='// F_X_R [ACTIVE]';renderPosts();playBlip();}
+  else if(pw!==null)alert('// ACCESS DENIED //');
+}
+
+async function submitReply(postId){
+  const ta=document.getElementById('reply-ta-'+postId);if(!ta)return;
+  const answer=ta.value.trim();if(!answer)return;
+  const post=allPosts.find(p=>p.id===postId);if(!post)return;
+  post.answer=answer;
+  await saveReply(postId,answer);
+  renderPosts();playBlip();
+}
+
+// ── TABS ─────────────────────────────────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');playBlip();
+}
+
+// ── REDDIT POSTS ─────────────────────────────────
+const REDDIT_POSTS=[
+  {title:"I HAVE VIDEO EVIDENCE of the Sector 7 anomaly and the Directorate tried to have my account banned THREE TIMES for posting it",votes:42810,flair:{label:'HOT',cls:'flair-hot'},user:"u/xeno_truther_2847",comments:"2.4k",comments_data:[
+    {user:"u/NexusSkeptic",color:"var(--text-dim)",text:"Literally every 'anomaly video' on this sub is a lens flare. I'll believe it when I see something they can't explain away.",replies:[
+      {user:"u/xeno_truther_2847",color:"var(--red)",text:"YOU WORK FOR THE DIRECTORATE. Classic disinfo pattern.",replies:[]},
+      {user:"u/QuantumKelp",color:"var(--text)",text:"honestly the directorate bot pattern IS a real thing though",replies:[]}
+    ]},
+    {user:"u/ArcadiaWidow",color:"var(--amber)",text:"My sister was on Arcadia-9. She said it was QUIET. Like the sound just... left.",replies:[
+      {user:"u/TruthArchive",color:"var(--cyan)",text:"I'm so sorry about your sister.",replies:[]}
+    ]},
+    {user:"u/DIRECTORATE_COMPLIANCE",color:"var(--amber)",text:"This content has been flagged for review. Thank you for your patience.",replies:[
+      {user:"u/xeno_truther_2847",color:"var(--red)",text:"THERE IT IS. RIGHT ON CUE. LOOK AT THIS EVERYONE",replies:[]},
+      {user:"u/NexusSkeptic",color:"var(--text-dim)",text:"lmaooo ok that IS a little suspicious ngl",replies:[]}
+    ]}
+  ]},
+  {title:"[AMA] I'm an extraterrestrial who has been in the outer colonies for 30 years. Yes, the Anomaly is older than your civilization. No, I cannot tell you what it is. Ask me other things.",votes:231887,flair:{label:'ALIEN',cls:'flair-alien'},user:"u/OlderThanYourCivilization",comments:"18.7k",comments_data:[
+    {user:"u/CuriousHuman99",color:"var(--text)",text:"What's the most embarrassing thing about humanity from an outside perspective?",replies:[
+      {user:"u/OlderThanYourCivilization",color:"var(--green)",text:"You discovered faster-than-light adjacent travel and your first instinct was to argue about who owned it. It was like watching someone invent fire and immediately start a property dispute over the warmth.",replies:[
+        {user:"u/CuriousHuman99",color:"var(--text)",text:"...fair",replies:[]}
+      ]}
+    ]},
+    {user:"u/xeno_truther_2847",color:"var(--red)",text:"WHAT IS THE GREY ORIGIN. WHAT DOES IT WANT.",replies:[
+      {user:"u/OlderThanYourCivilization",color:"var(--green)",text:"It feels like a door left open in a house that should not have doors.",replies:[
+        {user:"u/JustAMutant",color:"var(--cyan)",text:"I've been void-touched and that is the most accurate thing I've ever read",replies:[]}
+      ]}
+    ]},
+    {user:"u/DIRECTORATE_COMPLIANCE",color:"var(--amber)",text:"If you are in possession of restricted intelligence regarding the Grey Origin, you are required to—",replies:[
+      {user:"u/OlderThanYourCivilization",color:"var(--green)",text:"I have been answering questions on this platform for 30 years. You are the 47th account to try this.",replies:[]}
+    ]}
+  ]},
+  {title:"PSA: If you're asked to 'shed your identity' at ANY recruitment event, you are being recruited by the Voidseekers. Leave immediately.",votes:98302,flair:{label:'PSA',cls:'flair-meta'},user:"u/SafetyFirstColonist",comments:"4.1k",comments_data:[
+    {user:"u/FormerDevotee",color:"var(--purple)",text:"Former member here. This is accurate. The initial recruitment phase is genuinely warm and welcoming. That's what makes it work.",replies:[
+      {user:"u/FormerDevotee",color:"var(--purple)",text:"The name they gave me doesn't fit anymore and that's... actually fine.",replies:[]}
+    ]},
+    {user:"u/VoidIsLove2847",color:"var(--text-dim)",text:"Father has never harmed anyone. The media campaign against us is DIRECTORATE-funded.",replies:[
+      {user:"u/SafetyFirstColonist",color:"var(--green)",text:"I genuinely hope you're okay.",replies:[]}
+    ]}
+  ]},
+  {title:"Hot take: The Collective is ALSO covering up alien contact. They're just doing it more chaotically than the Directorate",votes:17440,flair:{label:'THEORY',cls:'flair-theory'},user:"u/ThreeFactionsOneCover",comments:"891",comments_data:[
+    {user:"u/JustAMutant",color:"var(--cyan)",text:"As someone who's run jobs for the Collective: we barely coordinate lunch.",replies:[
+      {user:"u/ThreeFactionsOneCover",color:"var(--purple)",text:"Sure, say that",replies:[]},
+      {user:"u/JustAMutant",color:"var(--cyan)",text:"I will continue to say that actually",replies:[]}
+    ]}
+  ]},
+  {title:"Genuine question: does anyone else feel like the Directorate is deliberately waiting for another Arcadia-level event before they'll act?",votes:5621,flair:{label:'THEORY',cls:'flair-theory'},user:"u/WaitingOnParliament",comments:"446",comments_data:[
+    {user:"u/ArcadiaWidow",color:"var(--amber)",text:"Because my sister is gone and parliament is still 'in session.'",replies:[]},
+    {user:"u/LongHaulPilot",color:"var(--cyan)",text:"I've been in deep space 20 years. The Directorate doesn't wait for events. They engineer them.",replies:[
+      {user:"u/NexusSkeptic",color:"var(--text-dim)",text:"...that's unsettling if true",replies:[]}
+    ]}
+  ]}
+];
+
+function renderRedditPosts(){
+  const container=document.getElementById('reddit-posts-container');container.innerHTML='';
+  REDDIT_POSTS.forEach((post,idx)=>{
+    const el=document.createElement('div');el.className='reddit-post';
+    el.innerHTML=`<div class="reddit-post-title">${post.title}</div><div class="reddit-post-meta"><span class="upvotes">▲ ${post.votes.toLocaleString()}</span><span class="flair ${post.flair.cls}">${post.flair.label}</span><span>posted by ${post.user}</span><span style="cursor:pointer;color:var(--cyan-dim)" onclick="toggleThread(${idx},this)">💬 ${post.comments} comments</span></div><div class="comment-thread" id="thread-${idx}">${renderComments(post.comments_data)}</div>`;
+    container.appendChild(el);
+  });
+}
+
+function toggleThread(idx,btn){
+  const thread=document.getElementById('thread-'+idx);const isOpen=thread.classList.contains('open');
+  document.querySelectorAll('.comment-thread').forEach(t=>t.classList.remove('open'));
+  if(!isOpen){thread.classList.add('open');btn.style.color='var(--cyan)';playBlip();}
+}
+
+function renderComments(comments,depth){
+  if(!comments||!comments.length)return'';depth=depth||0;
+  return comments.map(c=>`<div class="comment" style="${depth>0?'margin-left:20px;border-left:2px solid var(--border);padding-left:12px':''}"><div class="comment-dot" style="background:${c.color}"></div><div class="comment-body"><div class="comment-user" style="color:${c.color}">${esc(c.user)}</div><div class="comment-text">${esc(c.text)}</div><div class="comment-actions"><span onclick="playBlip()">▲ upvote</span><span onclick="playBlip()">reply</span><span onclick="playBlip()">report</span></div>${c.replies&&c.replies.length?renderComments(c.replies,depth+1):''}</div></div>`).join('');
+}
+
+// ── EXTRAS ───────────────────────────────────────
+const EXTRAS=[
+  {title:"// ANOMALY SCANNER",content:"Run a scan of your sector.",action:showVirusPopup},
+  {title:"// DIRECTORATE BADGE GEN",content:"Generate a verified Directorate ID.",action:showVirusPopup},
+  {title:"// ENCRYPTED FILE VIEWER",content:"Open a recovered .enc archive.",action:showVirusPopup},
+  {title:"// FACTION QUIZ",content:"Discover your colony allegiance.",action:()=>{alert("// NEXUS QUIZ ENGINE //\n\nERROR: DIRECTORATE_BOT has locked this feature.\n\n[INSUFFICIENT CLEARANCE]");playBlip();}},
+  {title:"// TRANSMISSION DECODER",content:"Paste an intercepted signal.",action:()=>{const v=prompt('// PASTE ENCODED TRANSMISSION //','Hzr aol thu jsvhrlk pu zohkvd.');if(v)alert('// DECODED OUTPUT //\n\n'+decode(v));}},
+  {title:"// FXR WANTED POSTER",content:"Download the official bounty notice.",action:showVirusPopup},
+  {title:"// COLONY STATUS MAP",content:"Live faction territory display.",action:()=>{alert("// MAP NODE UNAVAILABLE //\nSector 7 feeds: CUT\nArcadia-9: NO SIGNAL");playBlip();}},
+  {title:"// GREY ORIGIN TRACKER",content:"Live anomaly activity feed.",action:showVirusPopup},
+];
+
+function renderExtras(){
+  const grid=document.getElementById('extras-grid');grid.innerHTML='';
+  EXTRAS.forEach(ex=>{const el=document.createElement('div');el.className='extra-widget';el.innerHTML=`<div class="extra-widget-title">${ex.title}</div><div class="extra-widget-content">${ex.content}</div>`;el.addEventListener('click',()=>{ex.action();playBlip();});grid.appendChild(el);});
+}
+
+function decode(str){return str.split('').map(c=>{if(/[a-z]/.test(c))return String.fromCharCode(((c.charCodeAt(0)-97-7+26)%26)+97);if(/[A-Z]/.test(c))return String.fromCharCode(((c.charCodeAt(0)-65-7+26)%26)+65);return c;}).join('');}
+
+// ── VIRUS POPUP ──────────────────────────────────
+let virusActive=false;
+function showVirusPopup(){
+  if(virusActive)return;virusActive=true;
+  document.getElementById('popup-overlay').style.display='block';
+  document.getElementById('virus-popup').style.display='block';
+  const bar=document.getElementById('virus-bar-fill');bar.style.animation='none';bar.offsetHeight;bar.style.animation='virusLoad 3s linear forwards';
+  playAlarm();
+  let t=3;const el=document.getElementById('virus-time');
+  const iv=setInterval(()=>{t--;if(el)el.textContent=t+'s';if(t<=0)clearInterval(iv);},1000);
+}
+function dismissVirus(){virusActive=false;document.getElementById('popup-overlay').style.display='none';document.getElementById('virus-popup').style.display='none';}
+document.getElementById('popup-overlay').addEventListener('click',dismissVirus);
+
+// ── AUDIO ────────────────────────────────────────
+let audioCtx=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+
+function playBlip(){try{const ctx=getCtx();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.setValueAtTime(880,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+0.08);g.gain.setValueAtTime(0.06,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.1);o.start();o.stop(ctx.currentTime+0.1);}catch(e){}}
+
+function playAlarm(){try{const ctx=getCtx();[0,0.15,0.3].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.connect(g);g.connect(ctx.destination);o.frequency.value=440;g.gain.setValueAtTime(0.1,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.1);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.12);});}catch(e){}}
+
+function playTypeSound(){try{const ctx=getCtx();const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=200+Math.random()*300;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.015,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.03);o.start();o.stop(ctx.currentTime+0.03);}catch(e){}}
+
+function toggleMusic(){
+  const audio=document.getElementById('bg-audio');
+  const btn=document.getElementById('music-toggle-btn');
+  const title=document.getElementById('music-title-display');
+  if(audio.paused){audio.play().then(()=>{btn.textContent='■';title.textContent='BGM // playing';}).catch(()=>{});}
+  else{audio.pause();btn.textContent='▶';title.textContent='BGM // paused';}
+  playBlip();
+}
+
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key.length===1)playTypeSound();}});
+
+// ── INIT ─────────────────────────────────────────
+loadStoredPosts();
+renderRedditPosts();
+renderExtras();
+</script>
+</body>
+</html>
